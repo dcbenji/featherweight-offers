@@ -3,7 +3,7 @@
 client_id = "e196adef3e0f056fdebaf9a88284615c"
 name = "featherweight-offers"
 handle = "featherweight-offers"
-application_url = "https://portions-killing-exclusive-innovative.trycloudflare.com"
+application_url = "https://clerk-az-advertisements-truth.trycloudflare.com"
 embedded = true
 
 [build]
@@ -17,9 +17,9 @@ scopes = "write_products"
 
 [auth]
 redirect_urls = [
-  "https://portions-killing-exclusive-innovative.trycloudflare.com/auth/callback",
-  "https://portions-killing-exclusive-innovative.trycloudflare.com/auth/shopify/callback",
-  "https://portions-killing-exclusive-innovative.trycloudflare.com/api/auth/callback"
+  "https://clerk-az-advertisements-truth.trycloudflare.com/auth/callback",
+  "https://clerk-az-advertisements-truth.trycloudflare.com/auth/shopify/callback",
+  "https://clerk-az-advertisements-truth.trycloudflare.com/api/auth/callback"
 ]
 
 [webhooks]

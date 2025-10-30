@@ -1,9 +1,9 @@
 import type { HeadersFunction, LoaderFunctionArgs } from "@remix-run/node";
 import { json } from "@remix-run/node";
-import { Link, Outlet, useLoaderData, useRouteError } from "@remix-run/react";
+import { Link, Outlet, useLoaderData, useRouteError, useLocation } from "@remix-run/react";
 import { boundary } from "@shopify/shopify-app-remix/server";
 import { AppProvider } from "@shopify/shopify-app-remix/react";
-import { Navigation } from "@shopify/app-bridge-react";
+import { Frame, Navigation } from "@shopify/polaris";
 import polarisStyles from "@shopify/polaris/build/esm/styles.css";
 
 import { authenticate } from "../../shopify.server";
@@ -17,26 +17,32 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
 
 export default function App() {
   const { apiKey } = useLoaderData<typeof loader>();
+  const location = useLocation();
 
-  return (
-    <AppProvider isEmbeddedApp apiKey={apiKey}>
-      <Navigation
+  const navigationMarkup = (
+    <Navigation location="/">
+      <Navigation.Section
         items={[
           {
             label: "Home",
-            destination: "/app",
+            url: "/app",
+            selected: location.pathname === "/app",
           },
           {
             label: "Discounts",
-            destination: "/app/discounts",
-          },
-          {
-            label: "Additional",
-            destination: "/app/additional",
+            url: "/app/discounts",
+            selected: location.pathname.startsWith("/app/discounts"),
           },
         ]}
       />
-      <Outlet />
+    </Navigation>
+  );
+
+  return (
+    <AppProvider isEmbeddedApp apiKey={apiKey}>
+      <Frame navigation={navigationMarkup}>
+        <Outlet />
+      </Frame>
     </AppProvider>
   );
 }
@@ -47,4 +53,4 @@ export function ErrorBoundary() {
 
 export const headers: HeadersFunction = (headersArgs) => {
   return boundary.headers(headersArgs);
-}; 
+};
